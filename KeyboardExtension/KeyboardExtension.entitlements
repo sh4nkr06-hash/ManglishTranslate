@@ -1,0 +1,5 @@
+{
+  "com.apple.security.application-groups": [
+    "group.com.example.manglishtranslate"
+  ]
+}
