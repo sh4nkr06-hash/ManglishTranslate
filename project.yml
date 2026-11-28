@@ -1,0 +1,51 @@
+name: ManglishTranslate
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+
+targets:
+  ManglishTranslate:
+    type: application
+    platform: iOS
+    sources:
+      - path: HostApp
+    info:
+      path: HostApp/Info.plist
+      properties:
+        CFBundleIdentifier: com.example.ManglishTranslate
+        CFBundleVersion: "1"
+        CFBundleShortVersionString: "1.0"
+    entitlements:
+      path: HostApp/HostApp.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.ManglishTranslate
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGNING_ALLOWED: "NO"
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: ManglishKeyboard
+        embed: true
+
+  ManglishKeyboard:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: KeyboardExtension/KeyboardViewController.swift
+    info:
+      path: KeyboardExtension/Info.plist
+    entitlements:
+      path: KeyboardExtension/KeyboardExtension.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.ManglishTranslate.keyboard
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        APPLICATION_EXTENSION_API_ONLY: YES
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGNING_ALLOWED: "NO"
+        GENERATE_INFOPLIST_FILE: YES
